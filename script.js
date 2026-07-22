@@ -4,6 +4,28 @@ document.addEventListener('DOMContentLoaded', () => {
     year.textContent = new Date().getFullYear();
   }
 
+  const navbar = document.querySelector('.navbar');
+  if (navbar) {
+    const updateNavbarState = () => {
+      navbar.classList.toggle('navbar-scrolled', window.scrollY > 16);
+    };
+
+    updateNavbarState();
+    window.addEventListener('scroll', updateNavbarState, { passive: true });
+  }
+
+  const navLinks = document.querySelectorAll('.navbar .nav-link');
+  const navmenu = document.getElementById('navmenu');
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth < 992 && navmenu && navmenu.classList.contains('show')) {
+        const collapse = bootstrap.Collapse.getOrCreateInstance(navmenu);
+        collapse.hide();
+      }
+    });
+  });
+
   const form = document.getElementById('newsletter-form');
   const formMessage = document.getElementById('form-message');
 
