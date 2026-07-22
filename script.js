@@ -14,6 +14,15 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', updateNavbarState, { passive: true });
   }
 
+  if (window.AOS) {
+    AOS.init({
+      duration: 800,
+      once: true,
+      easing: 'ease-out-cubic',
+      offset: 50,
+    });
+  }
+
   const navLinks = document.querySelectorAll('.navbar .nav-link');
   const navmenu = document.getElementById('navmenu');
 
