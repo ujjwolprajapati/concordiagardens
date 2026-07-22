@@ -495,6 +495,116 @@ img {
   background: linear-gradient(135deg, #f6fbf7, #e3f3eb);
 }
 
+.testimonial-shell {
+  position: relative;
+}
+
+.testimonial-slider {
+  padding-bottom: 3rem;
+}
+
+.testimonial-card {
+  border-radius: 1.5rem;
+  padding: 1.6rem;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 18px 40px rgba(15, 39, 29, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.testimonial-quote {
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.testimonial-stars {
+  color: var(--accent);
+  letter-spacing: 0.18em;
+  font-size: 1rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.testimonial-text {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.testimonial-user {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.testimonial-user img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(47, 143, 107, 0.18);
+}
+
+.testimonial-user h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+
+.testimonial-user p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.testimonial-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.testimonial-nav-btn {
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: var(--primary-dark);
+  box-shadow: 0 10px 24px rgba(15, 39, 29, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.testimonial-nav-btn:hover,
+.testimonial-nav-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(15, 39, 29, 0.12);
+  outline: none;
+}
+
+.testimonial-pagination {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.testimonial-pagination .swiper-pagination-bullet {
+  width: 0.7rem;
+  height: 0.7rem;
+  background: rgba(47, 143, 107, 0.35);
+  opacity: 1;
+}
+
+.testimonial-pagination .swiper-pagination-bullet-active {
+  background: var(--primary);
+}
+
 .footer {
   background: #0f241d;
   color: #dceee6;
