@@ -23,6 +23,55 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const statCards = document.querySelectorAll('[data-stat-card]');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, observation) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add('is-visible');
+        const counters = entry.target.querySelectorAll('[data-count]');
+
+        counters.forEach((counter) => {
+          if (counter.dataset.animated === 'true') return;
+          counter.dataset.animated = 'true';
+
+          const target = Number(counter.dataset.count || 0);
+          const suffix = counter.dataset.suffix || '';
+          const duration = 1400;
+          const startTime = performance.now();
+
+          const formatValue = (value) => `${new Intl.NumberFormat().format(value)}${suffix}`;
+
+          const step = (currentTime) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const currentValue = Math.round(target * eased);
+            counter.textContent = formatValue(currentValue);
+
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              counter.textContent = formatValue(target);
+            }
+          };
+
+          requestAnimationFrame(step);
+        });
+
+        observation.unobserve(entry.target);
+      });
+    }, {
+      threshold: 0.25,
+      rootMargin: '0px 0px -10% 0px',
+    });
+
+    statCards.forEach((card) => observer.observe(card));
+  } else {
+    statCards.forEach((card) => card.classList.add('is-visible'));
+  }
+
   const navLinks = document.querySelectorAll('.navbar .nav-link');
   const navmenu = document.getElementById('navmenu');
 
