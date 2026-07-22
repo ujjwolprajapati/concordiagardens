@@ -1,0 +1,136 @@
+:root {
+  --primary: #2f8f6b;
+  --primary-dark: #1f634a;
+  --accent: #f3b24a;
+  --text: #173129;
+  --muted: #5f756c;
+  --bg: #f8faf8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+.navbar {
+  background: rgba(14, 39, 29, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(120deg, rgba(9, 27, 20, 0.8), rgba(47, 143, 107, 0.35)),
+    url('https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1400&q=80') center/cover;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  padding-top: 4rem;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.section {
+  padding: 6rem 0;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.bg-light {
+  background-color: var(--bg) !important;
+}
+
+.bg-soft {
+  background: linear-gradient(180deg, #f9fcfb, #eef7f2);
+}
+
+.stat-card,
+.event-card,
+.newsletter-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 15px 35px rgba(15, 39, 29, 0.08);
+}
+
+.event-card {
+  display: flex;
+  gap: 1rem;
+  align-items: start;
+}
+
+.event-date {
+  min-width: 70px;
+  background: var(--primary);
+  color: white;
+  border-radius: 999px;
+  padding: 0.5rem 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.gallery-image {
+  height: 240px;
+  object-fit: cover;
+}
+
+.newsletter-card {
+  background: linear-gradient(135deg, #f6fbf7, #e3f3eb);
+}
+
+.footer {
+  background: #0f241d;
+  color: #dceee6;
+  padding: 1.5rem 0;
+}
+
+.footer a {
+  color: #dceee6;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: var(--accent);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 4.5rem 0;
+  }
+
+  .hero-content {
+    padding-top: 5rem;
+  }
+}
