@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore upcoming and past events at Concordia Gardens." />
+    <title>Events | Concordia Gardens</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg fixed-top" aria-label="Primary">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>Concordia Gardens</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu" aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navmenu">
+          <ul class="navbar-nav mx-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+            <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#newsletter">Volunteer</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header class="events-hero">
+      <div class="container py-5">
+        <div class="row align-items-end g-4">
+          <div class="col-lg-7">
+            <p class="eyebrow">Upcoming Events</p>
+            <h1 class="display-5 fw-bold mb-3">Gather, learn, and grow with your neighbors.</h1>
+            <p class="lead text-white-50">Join our community gatherings, volunteer days, and neighborhood celebrations.</p>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <a href="index.html#newsletter" class="btn btn-primary btn-lg">Become a Volunteer</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section py-5">
+        <div class="container">
+          <div class="events-toolbar" role="toolbar" aria-label="Filter events">
+            <div class="filter-group" role="group" aria-label="Event categories">
+              <button class="filter-btn active" type="button" data-event-filter="all" aria-pressed="true">All</button>
+              <button class="filter-btn" type="button" data-event-filter="upcoming" aria-pressed="false">Upcoming</button>
+              <button class="filter-btn" type="button" data-event-filter="past" aria-pressed="false">Past</button>
+              <button class="filter-btn" type="button" data-event-filter="community" aria-pressed="false">Community</button>
+            </div>
+          </div>
+
+          <div id="events-grid" class="row g-4 events-grid" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/events.js"></script>
+  </body>
+</html>
