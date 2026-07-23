@@ -4,6 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
     year.textContent = new Date().getFullYear();
   }
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const navbar = document.querySelector('.navbar');
   if (navbar) {
     const updateNavbarState = () => {
@@ -14,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', updateNavbarState, { passive: true });
   }
 
-  if (window.AOS) {
+  if (window.AOS && !prefersReducedMotion) {
     AOS.init({
       duration: 800,
       once: true,
@@ -84,29 +86,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  const form = document.getElementById('newsletter-form');
-  const formMessage = document.getElementById('form-message');
+  const newsletterForms = document.querySelectorAll('[id$="newsletter-form"]');
 
-  if (form && formMessage) {
+  newsletterForms.forEach((form) => {
+    const messageId = form.id === 'footer-newsletter-form' ? 'footer-newsletter-form-message' : 'newsletter-form-message';
+    const message = document.getElementById(messageId);
+
+    if (!message) return;
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      const email = form.querySelector('input[type="email"]').value.trim();
+      const emailInput = form.querySelector('input[type="email"]');
+      const email = emailInput ? emailInput.value.trim() : '';
+
       if (!email) {
-        formMessage.textContent = 'Please enter your email address.';
-        formMessage.className = 'mt-3 text-danger fw-semibold';
+        message.textContent = 'Please enter your email address.';
+        message.className = 'mt-3 text-danger fw-semibold';
         return;
       }
 
-      formMessage.textContent = `Thanks, ${email}! You’re on the list.`;
-      formMessage.className = 'mt-3 text-success fw-semibold';
+      message.textContent = `Thanks, ${email}! You’re on the list.`;
+      message.className = 'mt-3 text-success fw-semibold';
       form.reset();
     });
-  }
+  });
 
   const backToTopButtons = document.querySelectorAll('.back-to-top');
   backToTopButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     });
   });
 });

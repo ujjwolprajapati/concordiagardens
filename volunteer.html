@@ -3,11 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Volunteer | Concordia Gardens</title>
-    <meta name="description" content="Join Concordia Gardens as a volunteer and help grow healthier, connected neighborhoods." />
+    <meta name="theme-color" content="#2f8f6b" />
+    <meta name="robots" content="index,follow" />
+    <title>Volunteer with Concordia Gardens | Community Service</title>
+    <meta name="description" content="Join Concordia Gardens as a volunteer and help grow healthier, connected neighborhoods through mentorship, garden care, and community events." />
+    <meta property="og:title" content="Volunteer with Concordia Gardens" />
+    <meta property="og:description" content="Grow a kinder neighborhood through service, mentorship, and hands-on community care." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=80" />
+    <meta property="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://concordiagardens.org/volunteer.html" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" href="https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2" as="font" type="font/woff2" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -296,12 +304,14 @@
           </div>
           <div class="col-lg-3 col-md-6">
             <h3 class="footer-title">Newsletter</h3>
-            <form class="footer-newsletter">
+            <form id="footer-newsletter-form" class="footer-newsletter" aria-label="Footer newsletter form">
               <div class="input-group">
-                <input type="email" class="form-control" placeholder="Email address" aria-label="Email address" required />
+                <label class="visually-hidden" for="footer-newsletter-email">Email address</label>
+                <input id="footer-newsletter-email" type="email" class="form-control" placeholder="Email address" aria-label="Email address" required />
                 <button class="btn btn-primary" type="submit">Join</button>
               </div>
             </form>
+            <p id="footer-newsletter-form-message" class="mt-3 text-success fw-semibold" aria-live="polite"></p>
             <div class="social-links mt-3">
               <a href="#" aria-label="Facebook">f</a>
               <a href="#" aria-label="Instagram">◎</a>
