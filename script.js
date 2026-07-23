@@ -102,4 +102,11 @@ document.addEventListener('DOMContentLoaded', () => {
       form.reset();
     });
   }
+
+  const backToTopButtons = document.querySelectorAll('.back-to-top');
+  backToTopButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
 });
