@@ -630,6 +630,225 @@ img {
   border-color: var(--primary-dark);
 }
 
+.page-shell {
+  background: var(--bg);
+}
+
+.page-hero {
+  position: relative;
+  min-height: 72vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 0 5rem;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(4, 16, 13, 0.92), rgba(17, 62, 47, 0.78));
+}
+
+.page-hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.volunteer-hero {
+  background:
+    linear-gradient(135deg, rgba(26, 92, 69, 0.52), rgba(32, 114, 84, 0.18)),
+    url("https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1400&q=80") center/cover;
+  color: #fff;
+}
+
+.donate-hero {
+  background:
+    linear-gradient(135deg, rgba(22, 70, 53, 0.72), rgba(56, 97, 72, 0.42)),
+    url("https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1400&q=80") center/cover;
+  color: #fff;
+}
+
+.page-hero .lead {
+  max-width: 640px;
+}
+
+.page-stat-card,
+.benefit-card,
+.donation-card,
+.impact-panel,
+.story-card,
+.page-form,
+.cta-card,
+.form-note {
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 42px rgba(15, 39, 29, 0.09);
+}
+
+.page-stat-card {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 1.5rem;
+  color: white;
+}
+
+.stat-badge {
+  display: inline-flex;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(243, 178, 74, 0.18);
+  color: #fff2cf;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.mini-stat {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 0.9rem;
+  padding: 1rem;
+}
+
+.mini-stat strong {
+  display: block;
+  font-size: 1.25rem;
+  margin-bottom: 0.2rem;
+}
+
+.mini-stat span {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.88rem;
+}
+
+.benefit-card,
+.story-card,
+.impact-panel {
+  background: #fff;
+  padding: 1.4rem;
+}
+
+.benefit-icon {
+  width: 2.8rem;
+  height: 2.8rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  border-radius: 50%;
+  background: rgba(47, 143, 107, 0.12);
+  margin-bottom: 1rem;
+}
+
+.benefit-card h3,
+.story-card h3,
+.impact-panel h3,
+.donation-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+  color: var(--primary-dark);
+}
+
+.benefit-card p,
+.story-card p,
+.impact-panel p,
+.donation-card p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.page-form {
+  background: #fff;
+  padding: 1.5rem;
+}
+
+.form-note {
+  background: rgba(47, 143, 107, 0.06);
+  border: 1px solid rgba(47, 143, 107, 0.14);
+  padding: 1.15rem 1.2rem;
+}
+
+.form-note strong {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: var(--primary-dark);
+}
+
+.form-note ul {
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+.donation-card {
+  background: #fff;
+  padding: 1.5rem;
+  border: 1px solid rgba(47, 143, 107, 0.12);
+}
+
+.highlight-card {
+  background: linear-gradient(180deg, #f2fbf5, #e7f5ec);
+}
+
+.donation-amount {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+}
+
+.story-label {
+  display: inline-flex;
+  margin-bottom: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.impact-number {
+  display: block;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.impact-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.impact-line:last-child {
+  border-bottom: 0;
+}
+
+.impact-line span {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.impact-line strong {
+  color: #fff;
+}
+
+.cta-card {
+  background: linear-gradient(135deg, #ffffff, #f2f8f4);
+  border: 1px solid rgba(47, 143, 107, 0.14);
+  padding: 2rem;
+}
+
+.accordion-item {
+  border-color: rgba(47, 143, 107, 0.14);
+}
+
+.accordion-button:not(.collapsed) {
+  background: rgba(47, 143, 107, 0.08);
+  color: var(--primary-dark);
+}
+
 @media (max-width: 991.98px) {
   .hero-section {
     padding-top: 6.5rem;
